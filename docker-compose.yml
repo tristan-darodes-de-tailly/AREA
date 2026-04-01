@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres
+    ports: 
+      - 5432:5432
+    env_file: 
+      - .env
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: on-failure
+    environment:
+      - POSTGRES_USER=${PG_USER}
+      - POSTGRES_PASSWORD=${PG_PASSWORD}
+      - POSTGRES_DB=${PG_DATABASE}
+  server:
+    build: new_server/.
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    restart: on-failure
+  client_mobile:
+    build: mobile_web/.
+    depends_on:
+      - server
+    volumes:
+      - apk-data:/app/build/app/outputs/flutter-apk
+    restart: on-failure
+  client_web:
+    build: client_web/.
+    ports:
+      - "8081:3000"
+    depends_on:
+      - client_mobile
+    volumes:
+      - apk-data:/app/public/shared/
+    restart: on-failure
+
+volumes:
+  apk-data:

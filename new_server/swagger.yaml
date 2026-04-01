@@ -1,0 +1,1594 @@
+openapi: 3.0.0
+info:
+  title: AREA API
+  version: 0.1.9
+servers:
+  - url: http://localhost:8080/
+    description: Optional server description, e.g. Main (production) server
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: api_key
+    Access token:
+      type: apiKey
+      in: header
+      name: access_token
+  schemas:
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          example: ryantest@gmail.com
+        username:
+          type: string
+          example: ryan_test
+        firstname:
+          type: string
+          example: Ryan
+        lastname:
+          type: string
+          example: Test
+        tel:
+          type: string
+          example: '783764949'
+        picture:
+          type: string
+          example: https://aababababab
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        service_name:
+          type: string
+          example: Google
+        service_descr:
+          type: string
+          example: Google description
+        service_img:
+          type: string
+          example: https://aababababab
+        service_clr:
+          type: string
+          example: '#000000'
+        service_banner:
+          type: string
+          example: https://aababababab
+    Action:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        action_name:
+          type: string
+          example: recevoir un email
+        action_descr:
+          type: string
+          example: recevoir un email description
+        action_param:
+          type: string
+          example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+        work:
+          type: boolean
+          example: true
+    Reaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        reaction_name:
+          type: string
+          example: envoyer un email
+        reaction_descr:
+          type: string
+          example: envoyer un email description
+        reaction_param:
+          type: string
+          example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+        work:
+          type: boolean
+          example: true
+    Area:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        account_id:
+          type: integer
+          example: 1
+        action_id:
+          type: integer
+          example: 1
+        reaction_id:
+          type: integer
+          example: 1
+        reaction_name:
+          type: string
+          example: envoyer un email
+        reaction_descr:
+          type: string
+          example: envoyer un email description
+        reaction_param:
+          type: object
+          example: {}
+        action_name:
+          type: string
+          example: recevoir un email
+        action_param:
+          type: object
+          example: {}
+        action_descr:
+          type: string
+          example: recevoir un email description
+        service_clr:
+          type: string
+          example: '#000000'
+    Connect:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The ID of the service.
+        service_name:
+          type: string
+          example: Google
+        service_descr:
+          type: string
+          example: Google description
+        service_img:
+          type: string
+          example: https://aababababab
+        service_clr:
+          type: string
+          example: '#000000'
+        connect:
+          type: boolean
+          description: Indicates whether the service is connected to the account
+
+security:
+  - ApiKeyAuth: []
+  - Access token: []
+tags:
+  - name: Accounts
+    description: Operations related to user accounts
+  - name: Services
+    description: Operations related to services
+  - name: Actions
+    description: Operations related to actions
+  - name: Reactions
+    description: Operations related to reactions
+  - name: Areas
+    description: Operations related to areas
+  - name: Connect
+    description: Operations related to service connection
+paths:
+  /accounts/:
+    get:
+      summary: Get all accounts
+      description: Retrieve a list of all accounts.
+      tags:
+        - Accounts
+      responses:
+        200:
+          description: A list of accounts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+    post:
+      summary: Create a new account
+      description: Creates a new account with the provided user details.
+      tags:
+        - Accounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - username
+                - password
+                - firstname
+                - lastname
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: ryantest@gmail.com
+                username:
+                  type: string
+                  example: ryan_test
+                password:
+                  type: string
+                  format: password
+                  example: password123
+                firstname:
+                  type: string
+                  example: Ryan
+                lastname:
+                  type: string
+                  example: Test
+      responses:
+        200:
+          description: Account successfully created.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account creation done
+        400:
+          description: Bad request. One or more parameters are invalid or missing.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        409:
+          description: Conflict. The account or username already exists.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account already exists or Username already taken
+        500:
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+  /accounts/{id}:
+    get:
+      summary: Get account by ID
+      description: Retrieve a single account based on the provided account ID.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account to retrieve.
+      responses:
+        200:
+          description: The account information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+    put:
+      summary: Update an account by ID
+      description: Updates the details of an account, including email, username, password, firstname, and lastname.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: The ID of the account to update.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - username
+                - password
+                - firstname
+                - lastname
+                - tel
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: ryantest@gmail.com
+                username:
+                  type: string
+                  example: ryan_test
+                firstname:
+                  type: string
+                  example: Ryan
+                lastname:
+                  type: string
+                  example: Test
+                tel:
+                  type: string
+                  example: '783764949'
+      responses:
+        200:
+          description: Account successfully updated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Update account done
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+    delete:
+      summary: Delete an account by ID
+      description: Deletes a user account and its associated Google access by the provided account ID.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: The ID of the account to delete.
+      responses:
+        200:
+          description: Account successfully deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Delete account done
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found
+        500:
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+  /accounts/{id}/password:
+    put:
+      summary: Update an account's password by ID
+      description: Updates the password.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: The ID of the account to update.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - password
+              properties:
+                password:
+                  type: string
+                  format: password
+                  example: password123
+      responses:
+        200:
+          description: Account's password successfully updated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Update account done
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+
+  /accounts/{id}/profile:
+    get:
+      summary: Get account profile by ID
+      description: Retrieve id, username and photo of a single account based on the provided account ID.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account to retrieve.
+      responses:
+        200:
+          description: The account information.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  username:
+                    type: string
+                    example: ryan_test
+                  picture:
+                    type: string
+                    example: https://aababababab
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /accounts/login:
+      post:
+        summary: Login to an account
+        description: Logs in a user by validating the provided email and password, and returns a JWT token upon successful authentication.
+        tags:
+          - Accounts
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - email
+                  - password
+                properties:
+                  email:
+                    type: string
+                    format: email
+                    example: ryantest@gmail.com
+                  password:
+                    type: string
+                    format: password
+                    example: password123
+        responses:
+          200:
+            description: Login successful, returns JWT token and account ID.
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    access_token:
+                      type: string
+                      description: JWT access token
+                      example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+          400:
+            description: Bad request, missing or invalid parameters.
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    msg:
+                      type: string
+                      example: Bad parameter
+          500:
+            description: Invalid credentials or server error.
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    msg:
+                      type: string
+                      example: Invalid credentials or Internal server error
+  /accounts/login/google:
+    post:
+      summary: Login or create an account using Google OAuth2
+      description: Authenticates a user with Google OAuth2 and a JWT token is returned.
+      tags:
+        - Accounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - google_token
+              properties:
+                google_token:
+                  type: string
+                  description: Google OAuth2 access token
+                  example: ya29.a0AfH6SMA6DPC...
+      responses:
+        200:
+          description: Successful login or account creation, returns JWT token and account ID.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: JWT access token
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Invalid Google token, or internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error
+  /accounts/login/{service}:
+    post:
+      summary: Login or create an account using OAuth2
+      description: Authenticates a user with OAuth2 and a JWT token is returned.
+      tags:
+        - Accounts
+      parameters:
+        - in: path
+          name: service
+          schema:
+            type: string
+          required: true
+          description: name of the service you want to login using OAuth2.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+              properties:
+                code:
+                  type: string
+                  description: code retrieve by OAuth2
+                  example: ya29ahusbdyuobsydbu
+      responses:
+        200:
+          description: Successful login or account creation, returns JWT token and account ID.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: JWT access token
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Invalid Oauth2 code, or internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error
+  
+  /services/:
+    get:
+      summary: Get all services
+      description: Retrieve a list of all services.
+      tags:
+        - Services
+      responses:
+        200:
+          description: A list of services.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Service'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /services/{id}:
+    get:
+      summary: Get all services
+      description: Retrieve a list of all services.
+      tags:
+        - Services
+      responses:
+        200:
+          description: A list of services.
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Service'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /services/{id}/actions:
+    get:
+      summary: Retrieve actions by service ID
+      tags:
+        - Services
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: The ID of the service to retrieve actions for
+          schema:
+            type: integer
+      responses:
+        200:
+          description: A list of actions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    action_name:
+                      type: string
+                      example: quand je reçois un email
+                    action_descr:
+                      type: string
+                      example: quand je reçois un mail description
+                    action_descr:
+                      type: string
+                      example: quand je reçois un mail description
+                    action_param:
+                      type: string
+                      example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+                    service_clr:
+                      type: string
+                      example: '#000000'
+        404:
+          description: Service not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Service not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /services/{id}/reactions:
+    get:
+      summary: Retrieve reactions by service ID
+      tags:
+        - Services
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: The ID of the service to retrieve reactions for
+          schema:
+            type: integer
+      responses:
+        200:
+          description: A list of reactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    reaction_name:
+                      type: string
+                      example: quand je reçois un email
+                    reaction_descr:
+                      type: string
+                      example: envoyer un email description
+                    reaction_param:
+                      type: string
+                      example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+                    service_clr:
+                      type: string
+                      example: '#000000'
+        404:
+          description: Service not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Service not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+
+  /actions/:
+    get:
+      summary: Get all actions
+      description: Retrieve a list of all actions
+      tags:
+        - Actions
+      responses:
+        200:
+          description: A list of actions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 24
+                    action_name:
+                      type: string
+                      example: recevoir un email
+                    action_descr:
+                      type: string
+                      example: recevoir un email description
+                    service_id:
+                      type: integer
+                      example: 2
+                    action_param:
+                      type: string
+                      example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /actions/{id}/account:
+    get:
+      summary: Get all actions
+      description: Retrieve a list of all actions with the fact that the user can do the action.
+      tags:
+        - Actions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: The ID of the account we want to know which action he can do
+          schema:
+            type: integer
+      responses:
+        200:
+          description: A list of actions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Action'
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+
+  /reactions/:
+    get:
+      summary: Get all reactions
+      description: Retrieve a list of all reactions
+      tags:
+        - Reactions
+      responses:
+        200:
+          description: A list of reactions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 24
+                    reaction_name:
+                      type: string
+                      example: envoyer un email
+                    reaction_descr:
+                      type: string
+                      example: envoyer un email description
+                    service_id:
+                      type: integer
+                      example: 2
+                    reaction_param:
+                      type: string
+                      example: body:str:le user doit rentrer un message personnalisé;header:str:le user doit rentre le header du message
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /reactions/{id}/account:
+    get:
+      summary: Get all reactions
+      description: Retrieve a list of all reactions with the fact that the user can do the action.
+      tags:
+        - Reactions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: The ID of the account we want to know which action he can do
+          schema:
+            type: integer
+      responses:
+        200:
+          description: A list of reactions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reaction'
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /areas/{id}:
+    delete:
+      summary: Delete area by ID
+      description: Delete an area by its ID.
+      tags:
+        - Areas
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the area to delete
+      responses:
+        200:
+          description: Area successfully deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Delete area done
+        404:
+          description: Area not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Area not found.
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /areas/account/{id}:
+    post:
+      summary: Create a new area for an account
+      description: Create an area associated with a specific account, action, and reaction.
+      tags:
+        - Areas
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account to create an area for
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action_id:
+                  type: integer
+                  example: 1
+                reaction_id:
+                  type: integer
+                  example: 1
+                action_param:
+                  type: object
+                reaction_param:
+                  type: object
+      responses:
+        200:
+          description: Area successfully created.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Creation area done
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        400:
+          description: Bad request, invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+    get:
+      summary: Get all areas by account ID
+      description: Retrieve all areas for a specific account.
+      tags:
+        - Areas
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account to retrieve areas for
+      responses:
+        200:
+          description: A list of areas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Area'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token..
+  /areas/:
+    get:
+      summary: Get all areas
+      description: Retrieve all areas.
+      tags:
+        - Areas
+      responses:
+        200:
+          description: A list of all areas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Area'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /connect/{id}:
+    get:
+      summary: Get all services connected to an account
+      description: Retrieves a list of services and their connection status for a specified account.
+      tags:
+        - Connect
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+        description: ID of the account
+      responses:
+        200:
+          description: A list of connected services.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Connect'
+        500:
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error.
+        404:
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Account not found.
+        401:
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Invalid API key or access token.
+  /connect/{id}/google:
+    post:
+      summary: Connect Google using OAuth2
+      description: Connect Google using OAuth2
+      tags:
+        - Connect
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+        description: ID of the account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - google_token
+              properties:
+                google_token:
+                  type: string
+                  description: Google OAuth2 access token
+                  example: ya29.a0AfH6SMA6DPC...
+      responses:
+        200:
+          description: Successful connect service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    description: sucess message
+                    example: Google Connected
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Invalid Google token, or internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error
+  /connect/{id}/{service}:
+    post:
+      summary: Connect a service using OAuth2
+      description: Connect a service using OAuth2
+      tags:
+        - Connect
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account
+        - in: path
+          name: service
+          schema:
+            type: string
+          required: true
+          description: name of the service you want to connect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+              properties:
+                code:
+                  type: string
+                  description: code retrieve by OAuth2
+                  example: ya29ahusbdyuobsydbu
+      responses:
+        200:
+          description: Successful connect service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    description: sucess message
+                    example: Service Connected
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Invalid Oauth2 code, or internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error
+    delete:
+      summary: Deconnect service
+      description: Deconnect service
+      tags:
+        - Connect
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the account
+        - in: path
+          name: service
+          schema:
+            type: string
+          required: true
+          description: name of the service you want to deconnect
+      responses:
+        200:
+          description: Successful deconnect service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    description: sucess message
+                    example: Service Connected
+        400:
+          description: Bad request, missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Bad parameter
+        500:
+          description: Invalid Oauth2 code, or internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: Internal server error

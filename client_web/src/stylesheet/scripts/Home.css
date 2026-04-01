@@ -1,0 +1,26 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 130vh;
+  background-color: rgb(255, 255, 255);
+}
+
+.main-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.footer {
+  width: 100%;
+}
+
+.services-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 100px;
+}
+
+.footer {
+  width: 100%;
+}

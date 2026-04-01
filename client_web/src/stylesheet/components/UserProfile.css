@@ -1,0 +1,46 @@
+.user-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 17px;
+  background: none;
+  margin: 0;
+  position: relative;
+}
+
+.user-profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.user-profile .profile-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.user-profile .profile-image:hover {
+  transform: scale(1.1);
+}
+
+.username-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: black;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.user-profile:hover .username-tooltip {
+  display: block;
+}

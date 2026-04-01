@@ -1,0 +1,9 @@
+.banner {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    height: 300px;
+    text-align: center;
+    padding: 50px 20px;
+    color: rgb(236, 236, 236);
+  }

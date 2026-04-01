@@ -1,0 +1,62 @@
+.footer {
+    width: 100%;
+    clear: both;
+    background-color: #000000;
+    padding: 20px 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+  }
+  
+  .footer-content {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+  }
+  
+  .footer-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .footer-section h5 {
+    color: #eeeded;
+    margin-bottom: 10px;
+  }
+  
+  .footer-section ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .footer-section ul li a {
+    color: #999898;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  .footer-section ul li a:hover {
+    color: #716f6f;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid #717171;
+    color: #999898;
+  }
+  
+  .social-media {
+    align-items: flex-start;
+  }
+  
+  .footer-section ul li a.download-apk {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  
+  .footer-section ul li a.download-apk:hover {
+    background-color: #3a8b37;
+  }

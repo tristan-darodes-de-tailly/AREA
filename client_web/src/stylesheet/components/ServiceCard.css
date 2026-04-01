@@ -1,0 +1,74 @@
+.service-card {
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  cursor: pointer;
+  outline: none;
+}
+
+.service-card:hover,
+.service-card:focus {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  outline: 5px solid #000000;
+}
+
+.service-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.service-info {
+  padding: 15px;
+  color: white;
+}
+
+.service-title {
+  color: white;
+}
+
+.service-info p {
+  color: white;
+}
+
+.delete-button {
+  margin-top: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #e60000;
+}
+
+.toggle-button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.toggle-button.connected {
+  background-color: #dc3545;
+}
+
+.toggle-button:hover {
+  background-color: #0056b3;
+}
+
+.toggle-button.connected:hover {
+  background-color: #c82333;
+}

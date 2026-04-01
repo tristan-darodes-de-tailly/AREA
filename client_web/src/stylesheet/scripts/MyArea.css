@@ -1,0 +1,43 @@
+.my-area-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 130vh;
+}
+
+.areas-container {
+    text-align: center;
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .no-areas-message {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .no-areas-message p {
+    font-size: 5rem;
+    margin-bottom: 30px;
+  }
+  
+  .button {
+    padding: 15px 30px;
+    font-size: 4rem;
+    cursor: pointer;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 15px;
+  }
+  
+  .button:hover {
+    background-color: #4e4c4c;
+  }
+  

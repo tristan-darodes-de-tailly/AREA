@@ -1,0 +1,115 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.login-card {
+  width: 400px;
+  padding: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.login-form .form-control {
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+}
+
+.login-form .form-label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.spotify-button {
+  background-color: #1db954;
+  color: white;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.spotify-button:hover {
+  background-color: #1aa34a;
+}
+
+.discord-button {
+  background-color: #5865f2;
+  color: white;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.discord-button:hover {
+  background-color: #4854c7;
+}
+
+.google-button {
+  background-color: #e3e4e8;
+  color: #000;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.google-button:hover {
+  background-color: #d1d1d1;
+}
+
+.microsoft-button {
+  background-color: #2F2F2F;
+  color: #FFFFFF;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.microsoft-button:hover {
+  background-color: #D5D5D5;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.separator::before,
+.separator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+
+.separator:not(:empty)::before {
+  margin-right: 0.75em;
+}
+
+.separator:not(:empty)::after {
+  margin-left: 0.75em;
+}
+
+.signup-prompt {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.signup-link {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
